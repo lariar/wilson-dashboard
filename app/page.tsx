@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import AppLayout from '@/components/AppLayout';
 import Level1Dashboard from '@/components/Level1Dashboard';
 import Level2Report from '@/components/Level2Report';
 import { 
@@ -42,19 +41,6 @@ export default function Home() {
     alert(`Export ${targetIds.length} targets - to be implemented`);
   };
 
-  const handleQuickAction = (action: string) => {
-    switch (action) {
-      case 'add-target':
-        handleAddTarget();
-        break;
-      case 'export':
-        alert('Export all targets - to be implemented');
-        break;
-      default:
-        console.log('Quick action:', action);
-    }
-  };
-
   const handleSaveTarget = (updates: Partial<Target>) => {
     setTargets(prevTargets => 
       prevTargets.map(target => 
@@ -73,11 +59,7 @@ export default function Home() {
   const selectedTarget = selectedTargetId ? getTargetById(selectedTargetId) : null;
 
   return (
-    <AppLayout 
-      currentView={currentView}
-      targetCount={targets.length}
-      onQuickAction={handleQuickAction}
-    >
+    <div className="min-h-screen bg-white">
       {currentView === 'level1' ? (
         <Level1Dashboard
           targets={targets}
@@ -102,6 +84,6 @@ export default function Home() {
           />
         )
       )}
-    </AppLayout>
+    </div>
   );
 }

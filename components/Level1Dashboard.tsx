@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from 'react';
 import { Target, FilterOptions, SortOptions } from '@/types';
 import { Search, Filter, Download, Plus, AlertCircle, Info } from 'lucide-react';
-import WelcomeBanner from './WelcomeBanner';
 
 interface Level1DashboardProps {
   targets: Target[];
@@ -81,9 +80,8 @@ export default function Level1Dashboard({
   };
 
   return (
-    <div className="w-full">
-      <WelcomeBanner userName="Sarah" targetCount={targets.length} />
-      <div className="border border-gray-400">
+    <div className="max-w-5xl mx-auto p-4">
+      <div className="border border-gray-400 mb-6">
         {/* Header */}
         <div className="bg-teal-700 text-white p-2">
           <div className="flex justify-between items-center">

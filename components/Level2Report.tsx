@@ -193,7 +193,7 @@ export default function Level2Report({
   const totalScores = calculateTotalScores();
 
   return (
-    <div className="w-full">
+    <div className="max-w-5xl mx-auto p-4">
       <div className="border border-gray-400">
         {/* Header */}
         <div className="bg-teal-700 text-white p-2">
